@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!--
+Created using JS Bin
+http://jsbin.com
+
+Copyright (c) 2026 by anonymous (http://jsbin.com/muqekovamu/1/edit)
+
+Released under the MIT license: http://jsbin.mit-license.org
+-->
+<meta name="robots" content="noindex">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labor Rule Configuration</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen bg-[#f8fafc] font-sans text-slate-700 selection:bg-sky-100">
+  
+  <!-- Top Header -->
+  <header class="bg-[#0f172a] text-white h-12 flex items-center justify-between px-4 sticky top-0 z-50 font-sans">
+    <div class="flex items-center gap-4">
+      <i data-lucide="settings" class="w-5 h-5 text-slate-400"></i>
+      <div class="flex items-center gap-2 text-[13px] border-l border-slate-700 pl-4 font-sans">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+        <span class="font-semibold font-sans">My Apps</span>
+        <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+      </div>
+    </div>
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2 bg-white/10 px-3 py-1 rounded text-[13px] cursor-pointer border border-white/20 font-sans">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span class="font-sans">Corporate</span>
+        <i data-lucide="chevron-down" class="w-3 h-3 text-slate-300"></i>
+      </div>
+      <div class="relative">
+        <div class="w-8 h-8 bg-slate-300 rounded-full flex items-center justify-center overflow-hidden">
+          <i data-lucide="user" class="w-6 h-6 text-slate-600 mt-2"></i>
+        </div>
+        <div class="absolute -top-1 -right-1 w-4 h-4 bg-[#ef4444] rounded-full flex items-center justify-center text-[10px] border-2 border-[#0f172a] font-bold font-sans">!</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-navigation -->
+  <nav class="bg-white border-b flex items-center px-4 h-12 gap-8 text-[14px] font-bold text-black font-sans">
+    <div class="flex items-center gap-2 text-[#0ea5e9] border-b-2 border-[#0ea5e9] h-full px-1 cursor-pointer font-sans">
+      <i data-lucide="user" class="w-4 h-4"></i> Labor Rule
+    </div>
+    <div class="flex items-center gap-2 hover:text-[#0ea5e9] cursor-pointer font-sans">
+      <i data-lucide="user" class="w-4 h-4"></i> Minor Rule
+    </div>
+    <div class="flex items-center gap-2 hover:text-[#0ea5e9] cursor-pointer font-sans">
+      <i data-lucide="check-square" class="w-4 h-4"></i> Assign Sites
+    </div>
+    <div class="flex items-center gap-2 hover:text-[#0ea5e9] cursor-pointer font-sans">
+      <i data-lucide="clock" class="w-4 h-4"></i> Audit
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="ml-auto flex gap-2 font-sans">
+      <button class="flex items-center gap-1.5 px-6 py-1.5 bg-slate-500 text-white rounded-full text-[11px] font-bold hover:bg-slate-600 uppercase tracking-tight font-sans">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
+      </button>
+      <button class="flex items-center gap-1.5 px-6 py-1.5 bg-[#22c55e] text-white rounded-full text-[11px] font-bold hover:bg-emerald-600 uppercase tracking-tight font-sans">
+        <i data-lucide="save" class="w-3.5 h-3.5"></i> Save
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="p-4 max-w-full font-sans">
+    <div class="bg-white rounded p-6 shadow-sm border border-slate-200 font-sans">
+      
+      <!-- Form Context -->
+      <div class="w-72">
+        <div class="flex flex-col gap-1 font-sans">
+          <label class="text-[13px] font-bold text-slate-700">
+            Zone Name <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            value="Altametrics"
+            disabled
+            class="px-3 py-1.5 border rounded text-[13px] font-sans outline-none bg-[#e5e7eb] border-slate-300 text-slate-600 cursor-not-allowed"
+          />
+        </div>
+      </div>
+
+      <!-- Daily Labor Rules Section -->
+      <h2 class="text-[18px] font-medium text-[#0ea5e9] mt-8 mb-4 font-sans">Daily Labor Rules</h2>
+      <div class="grid grid-cols-1 divide-y divide-slate-50 font-sans">
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable Daily Over Time</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="true" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#22c55e]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+            <div class="flex-1 flex items-center gap-4 ml-12 font-sans">
+              <span class="text-[13px] text-slate-600 w-56 font-bold font-sans">Daily hours prior to Overtime <span class="text-red-500 font-sans">*</span></span>
+              <div class="grid grid-cols-7 gap-3 flex-1 font-sans">
+                <!-- Mon-Sun Inputs -->
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <span class="text-[11px] font-bold text-slate-500 font-sans">Mon</span>
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="06:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <span class="text-[11px] font-bold text-slate-500 font-sans">Tue</span>
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="06:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <span class="text-[11px] font-bold text-slate-500 font-sans">Wed</span>
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="06:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <span class="text-[11px] font-bold text-slate-500 font-sans">Thu</span>
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="06:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <span class="text-[11px] font-bold text-slate-500 font-sans">Fri</span>
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="06:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <span class="text-[11px] font-bold text-slate-500 font-sans">Sat</span>
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="06:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <span class="text-[11px] font-bold text-slate-500 font-sans">Sun</span>
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="06:00" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable Daily Double Time</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="true" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#22c55e]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+            <div class="flex-1 flex items-center gap-4 ml-12 font-sans">
+              <span class="text-[13px] text-slate-600 w-56 font-bold font-sans">Daily hours prior to Double Time <span class="text-red-500 font-sans">*</span></span>
+              <div class="grid grid-cols-7 gap-3 flex-1 font-sans">
+                <!-- Mon-Sun Inputs -->
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="08:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="08:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="08:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="08:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="08:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="08:00" />
+                </div>
+                <div class="flex flex-col gap-1 items-center font-sans">
+                  <input class="border border-slate-200 rounded px-1 py-1 w-full text-[13px] text-center font-sans focus:border-sky-500 outline-none" value="08:00" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Labor Rules Section -->
+      <h2 class="text-[18px] font-medium text-[#0ea5e9] mt-8 mb-4 font-sans">Weekly Labor Rules</h2>
+      <div class="flex flex-col divide-y divide-slate-50 font-sans">
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable Weekly Overtime</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="true" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#22c55e]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+            <div class="ml-12 flex items-center gap-4 font-sans">
+              <span class="text-[13px] text-slate-600 w-64 font-bold font-sans">Weekly hours prior to Overtime <span class="text-red-500 font-sans">*</span></span>
+              <input class="border border-slate-200 rounded px-3 py-1 text-[13px] w-28 font-sans" value="25:00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable Weekly Double Time</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="true" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#22c55e]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+            <div class="ml-12 flex items-center gap-4 font-sans">
+              <span class="text-[13px] text-slate-600 w-64 font-bold font-sans">Weekly hours prior to Double Time <span class="text-red-500 font-sans">*</span></span>
+              <input class="border border-slate-200 rounded px-3 py-1 text-[13px] w-28 font-sans" value="30:00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable Meal Break</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="true" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#22c55e]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+            <div class="ml-12 flex items-center gap-4 font-sans">
+              <span class="text-[13px] text-slate-600 w-64 font-bold font-sans">Minimum Shift Length for Meal Break <span class="text-red-500 font-sans">*</span></span>
+              <input class="border border-slate-200 rounded px-3 py-1 text-[13px] w-28 font-sans" value="01:00" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable Rest Break</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="false" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#ef4444]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+            </button>
+            <div class="ml-12 flex items-center gap-4 font-sans">
+              <span class="text-[13px] text-slate-600 w-64 font-bold font-sans">Minimum Shift Length for Rest Break</span>
+              <input class="border border-slate-200 rounded px-3 py-1 text-[13px] w-28 bg-[#f1f5f9] text-slate-400 font-sans cursor-not-allowed" placeholder="hh:mm" disabled />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Misc Configuration Section -->
+      <h2 class="text-[18px] font-medium text-[#0ea5e9] mt-8 mb-4 font-sans">Misc. Configuration</h2>
+      <div class="flex flex-col divide-y divide-slate-50 font-sans">
+        
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable 7th Day Premium Pay</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="false" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#ef4444]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-5 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Enable Meal Break Waiver</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button id="mealWaiverToggle" onclick="toggleSwitch(this)" data-state="false" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#ef4444]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+            </button>
+
+            <!-- Increased gap from gap-8 to gap-24 for wider spacing between the controls -->
+            <div class="ml-12 flex items-center gap-24 font-sans">
+              <div class="flex items-center gap-3 font-sans">
+                <span class="text-[13px] font-bold text-slate-700 whitespace-nowrap font-sans">
+                  Capture Meal Waiver Consent
+                </span>
+                <button id="captureConsentToggle" onclick="toggleSwitch(this)" data-state="false" disabled class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none cursor-not-allowed bg-slate-200">
+                  <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-3 font-sans">
+                <span class="text-[13px] text-slate-700 font-bold whitespace-nowrap font-sans">
+                  Offset Adjustment to Waive Meal Break <span class="text-red-500 font-sans">*</span>
+                </span>
+                <input
+                  id="offsetInput"
+                  class="border border-slate-200 rounded px-2 py-1 text-[13px] w-20 text-center font-sans bg-[#f1f5f9] cursor-not-allowed text-slate-400"
+                  placeholder="hh:mm"
+                  disabled
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Exclude Manager in OT/DT</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="false" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#ef4444]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Exclude Shift Manager in OT/DT</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="false" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#ef4444]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 py-2 font-sans">
+          <div class="col-span-4">
+            <span class="text-[13px] text-slate-700 font-sans">Termination Special Check</span>
+          </div>
+          <div class="col-span-8 flex items-center gap-6">
+            <button onclick="toggleSwitch(this)" data-state="true" class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none bg-[#22c55e]">
+              <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Vertical Help Floating Button -->
+  <div class="fixed bottom-12 left-0 bg-[#0ea5e9] text-white py-2.5 px-2 rounded-r flex flex-col items-center gap-1 cursor-pointer shadow-lg font-sans">
+    <div class="w-5 h-5 bg-white rounded-full flex items-center justify-center font-sans">
+      <span class="text-[#0ea5e9] text-[10px] font-black font-sans">?</span>
+    </div>
+    <span class="text-[10px] font-bold uppercase tracking-widest [writing-mode:vertical-lr] rotate-180 font-sans">Help</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Main Toggle Function for the switches
+      window.toggleSwitch = function(btn) {
+        if (btn.disabled) return;
+        
+        const isEnabled = btn.getAttribute('data-state') === 'true';
+        const newState = !isEnabled;
+        btn.setAttribute('data-state', newState.toString());
+
+        const thumb = btn.querySelector('span');
+
+        // Apply dynamic classes for standard toggles
+        if (newState) {
+          btn.classList.remove('bg-[#ef4444]');
+          btn.classList.add('bg-[#22c55e]');
+          thumb.classList.remove('translate-x-1');
+          thumb.classList.add('translate-x-6');
+        } else {
+          btn.classList.remove('bg-[#22c55e]');
+          btn.classList.add('bg-[#ef4444]');
+          thumb.classList.remove('translate-x-6');
+          thumb.classList.add('translate-x-1');
+        }
+
+        // Handle specific dependencies (Meal Waiver -> Capture Consent & Offset Input)
+        if (btn.id === 'mealWaiverToggle') {
+          const consentToggle = document.getElementById('captureConsentToggle');
+          const offsetInput = document.getElementById('offsetInput');
+
+          if (newState) {
+            // Enable dependent controls
+            consentToggle.disabled = false;
+            consentToggle.classList.remove('cursor-not-allowed', 'bg-slate-200');
+            if (consentToggle.getAttribute('data-state') === 'true') {
+              consentToggle.classList.add('bg-[#22c55e]');
+            } else {
+              consentToggle.classList.add('bg-[#ef4444]');
+            }
+
+            offsetInput.disabled = false;
+            offsetInput.classList.remove('bg-[#f1f5f9]', 'cursor-not-allowed', 'text-slate-400');
+            offsetInput.classList.add('bg-white', 'focus:border-sky-500', 'outline-none');
+          } else {
+            // Disable dependent controls
+            consentToggle.disabled = true;
+            consentToggle.classList.remove('bg-[#22c55e]', 'bg-[#ef4444]');
+            consentToggle.classList.add('cursor-not-allowed', 'bg-slate-200');
+
+            offsetInput.disabled = true;
+            offsetInput.classList.remove('bg-white', 'focus:border-sky-500', 'outline-none');
+            offsetInput.classList.add('bg-[#f1f5f9]', 'cursor-not-allowed', 'text-slate-400');
+          }
+        }
+      };
+    });
+  </script>
+</body>
+</html>
